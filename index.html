@@ -346,15 +346,13 @@ input:focus,select:focus{outline:2px solid var(--red2);outline-offset:1px}
  <div class="miniwrap"><svg class="dd" style="left:calc(50% + 58px);top:10px;width:26px" viewBox="0 0 30 28" fill="#c3303a"><path d="M15 26C4 17 1 11 3 7c2-5 9-4 12 1c3-5 10-6 12-1c2 4-1 10-12 19z"/></svg><svg class="dd" style="left:calc(50% - 82px);top:34px;width:22px" viewBox="0 0 40 40" fill="none" stroke="#d6a736" stroke-width="2.6" stroke-linejoin="round"><path d="M20 4l5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z"/></svg><div class="mini" id="mini"><svg viewBox="0 0 200 240"><use href="#tree"/></svg></div></div>
  <form id="form" novalidate>
   <label class="f">Numele tău<input type="text" id="nm" autocomplete="name" placeholder="Prenume Nume"></label>
-  <label class="f">Anul / specializarea<select id="an"><option value="">Alege</option><option>Anul I</option><option>Anul II</option><option>Anul III</option><option>Master</option></select></label>
+  <label class="f">Anul / specializarea<input type="text" id="an" autocomplete="off" placeholder="ex. Marketing, anul II"></label>
   <div><div class="f" style="font:700 13px 'DM Sans';letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Vii?</div>
    <div class="opts"><label><input type="radio" name="v" value="da"><span>Da</span></label><label><input type="radio" name="v" value="poate"><span>Poate</span></label><label><input type="radio" name="v" value="nu"><span>Nu</span></label></div></div>
-  <label class="chk"><input type="checkbox" id="plus"> Vin cu cineva drag (1+1)</label>
   <div class="err" id="err" role="alert"></div>
   <button class="btn" type="submit" style="justify-content:center;margin-top:0">Trimite răspunsul</button>
   <div class="stamp" id="stamp"><div>CONFIRMAT<small>Ne vedem pe 16 decembrie!</small></div></div>
  </form>
- <p class="addr" style="margin-top:10px;text-align:center">Previzualizare · formularul va fi conectat la Google Forms</p>
 
  <div class="sign">
   <p>Cu drag, echipa de organizare</p>
@@ -515,12 +513,26 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 
 /* form */
 const form=$('#form'),err=$('#err');
-form.addEventListener('submit',e=>{
- e.preventDefault();
- const nm=$('#nm').value.trim(),v=form.querySelector('input[name=v]:checked');
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSc5xtsUlMOmPVzKDSEBKfMXqI4aR8RbVt4PACz8AKROITpX6w/formResponse';
+const VAL={da:'Da',poate:'Poate',nu:'Nu'};
+let busy=false;
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;
+ const nm=$('#nm').value.trim(),an=$('#an').value.trim(),v=form.querySelector('input[name=v]:checked');
  if(nm.length<3){err.textContent='Scrie-ți numele, ca să te găsim pe listă.';$('#nm').focus();return}
+ if(an.length<2){err.textContent='Scrie anul și specializarea, de exemplu: Marketing, anul II.';$('#an').focus();return}
  if(!v){err.textContent='Alege Da, Poate sau Nu.';return}
- err.textContent='';sent=true;pill.classList.remove('on');
+ err.textContent='';busy=true;
+ const btn=form.querySelector('button[type=submit]'),lbl=btn.textContent;btn.textContent='Se trimite…';btn.disabled=true;
+ const body=new URLSearchParams();
+ body.append('entry.539059001',nm);body.append('entry.205025533',an);body.append('entry.1044996924',VAL[v.value]);
+ try{
+  await fetch(FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
+ }catch(x){
+  busy=false;btn.disabled=false;btn.textContent=lbl;
+  err.textContent='Nu s-a putut trimite. Verifică conexiunea și încearcă din nou.';return;
+ }
+ sent=true;pill.classList.remove('on');btn.textContent=lbl;
  $('#stamp').classList.add('on');
  if(v.value!=='nu'){document.documentElement.classList.add('lit');window.__allLights&&window.__allLights();confetti()}
  else $('#stamp div').firstChild.textContent='PRIMIT';
