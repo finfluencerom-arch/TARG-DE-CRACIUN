@@ -183,15 +183,18 @@ input:focus,select:focus{outline:2px solid var(--red2);outline-offset:1px}
 .where small{display:block;font-size:14px;opacity:.7;margin-top:4px}
 .cap{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:#fff9e8;border:1px solid rgba(40,60,40,.12);border-radius:14px;padding:14px;margin-top:10px}
 .cap svg{width:100%;height:auto;overflow:visible}
-.cap p{font-size:15px;line-height:1.5}.cap b{color:var(--red)}
+.cap p{font-size:15px;line-height:1.5}.cap .ct p+p{margin-top:8px}.cap b{color:var(--red)}
 @media(max-width:420px){.cap{grid-template-columns:1fr;text-align:center}.cap svg{max-width:150px;margin:0 auto}}
 .cap .e{opacity:0}.cap.in .e{animation:drop 1.1s cubic-bezier(.3,.8,.4,1) both}
 .cap.in .e2{animation-delay:.35s}.cap.in .e3{animation-delay:.7s}
 @keyframes drop{from{transform:translateY(-80px) rotate(-14deg);opacity:0}25%{opacity:1}to{transform:translateY(0) rotate(var(--r,0deg));opacity:1}}
 .stain{display:none}
+.fsub{font-size:15px;line-height:1.5;margin:-4px 0 14px;opacity:.85;max-width:46ch}
+.note .nb{display:block;margin-top:6px;font-size:.92em}.note .sig{margin-top:10px}
 .org{margin-top:8px;font:italic 600 15px/1.35 'Playfair Display',Georgia,serif;color:#3d5a45;text-align:center}.org small{font:italic 500 13px 'Playfair Display',Georgia,serif;opacity:.8;letter-spacing:.02em}
 .all{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .al{background:#fff9e8;border:1px solid rgba(40,60,40,.14);border-radius:12px;padding:12px 13px}
+.al .ai{display:block;width:30px;height:30px;margin-bottom:8px}.al .an{display:block;margin-top:6px;font-size:12.5px;opacity:.6}
 .al b{display:block;font:700 15px 'Playfair Display',Georgia,serif;color:var(--red);margin-bottom:3px}
 .al span{font-size:13.5px;line-height:1.4;opacity:.85}
 .gtk{position:relative;display:flex;gap:18px;align-items:center;padding:22px 24px;border-radius:14px;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%) -150% 0/250% 100% no-repeat,linear-gradient(125deg,#f6e3a0,#e2b94a 55%,#f3dc8e);box-shadow:0 10px 20px -10px rgba(130,90,0,.7);animation:shine 3.8s ease-in-out infinite;overflow:hidden;margin-top:12px}
@@ -202,6 +205,7 @@ input:focus,select:focus{outline:2px solid var(--red2);outline-offset:1px}
 .gtk h3{font:700 clamp(22px,5.8vw,28px)/1.1 'Playfair Display',Georgia,serif;color:#4d3406}
 .gtk .sbt{font:700 13px 'DM Sans';letter-spacing:.03em;color:#7a5410;margin:6px 0 8px}
 .gtk p{font-size:14.5px;line-height:1.5;color:#3d2a06}
+.gtk .gh{border:0;border-top:1px solid rgba(122,84,16,.4);margin:12px 0}.gtk .gl{font:700 15.5px/1.4 'DM Sans';margin-bottom:8px;color:#4d3406}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chips i{font:700 12px 'DM Sans';font-style:normal;background:rgba(255,255,255,.55);border-radius:99px;padding:4px 10px;color:#6b4a0a}
 @media(max-width:420px){.gtk{flex-direction:column;text-align:center;padding:22px 18px}.chips{justify-content:center}}
@@ -292,41 +296,41 @@ input:focus,select:focus{outline:2px solid var(--red2);outline-offset:1px}
 <main class="sheet" id="detalii">
  <svg class="dd" style="left:12px;top:22px;width:36px" viewBox="0 0 40 40" fill="none" stroke="#6f8f78" stroke-width="1.8" stroke-linecap="round"><path transform="rotate(0 20 20)" d="M20 20V3M20 13l-4.5-4.5M20 13l4.5-4.5M20 8.5l-3-3M20 8.5l3-3"/><path transform="rotate(60 20 20)" d="M20 20V3M20 13l-4.5-4.5M20 13l4.5-4.5M20 8.5l-3-3M20 8.5l3-3"/><path transform="rotate(120 20 20)" d="M20 20V3M20 13l-4.5-4.5M20 13l4.5-4.5M20 8.5l-3-3M20 8.5l3-3"/><path transform="rotate(180 20 20)" d="M20 20V3M20 13l-4.5-4.5M20 13l4.5-4.5M20 8.5l-3-3M20 8.5l3-3"/><path transform="rotate(240 20 20)" d="M20 20V3M20 13l-4.5-4.5M20 13l4.5-4.5M20 8.5l-3-3M20 8.5l3-3"/><path transform="rotate(300 20 20)" d="M20 20V3M20 13l-4.5-4.5M20 13l4.5-4.5M20 8.5l-3-3M20 8.5l3-3"/></svg>
  <svg class="dd" style="right:14px;top:40px;width:30px" viewBox="0 0 40 40" fill="none" stroke="#d6a736" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 4l5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z"/></svg>
- <p class="note rv">Dragi colegi, ne-am gândit că nimic nu merge mai bine cu o iarnă la facultate decât o oră de <b>povești, colinde și ciocolată caldă</b>. Vă așteptăm cu drag,<span class="sig">Echipa MarkeTeam<svg viewBox="0 0 130 12" aria-hidden="true"><path pathLength="1" d="M3 8c22-9 40 4 62-2s44-5 62-1" fill="none" stroke="#a81f29" stroke-width="2.4" stroke-linecap="round"/></svg></span></p>
+ <p class="note rv">Dragi colegi,<br><span class="nb">Înainte de vacanță, vă invităm să lăsăm pentru câteva momente cursurile și proiectele deoparte și să ne bucurăm împreună de <b>colinde, ciocolată caldă și surprize</b> :)</span><span class="sig">Echipa MarkeTeam<svg viewBox="0 0 130 12" aria-hidden="true"><path pathLength="1" d="M3 8c22-9 40 4 62-2s44-5 62-1" fill="none" stroke="#a81f29" stroke-width="2.4" stroke-linecap="round"/></svg></span></p>
 
- <h2 class="rv">Orar</h2>
+ <h2 class="rv">Programul evenimentului</h2>
  <div class="tlw">
  <ol class="tl">
-  <li class="rv"><time>12:00</time><i class="d"></i><div><b>Bun venit</b><span>Intri în Corp F, ești primit cu zâmbetul voluntarilor și intri în atmosfera Crăciunului</span></div></li>
-  <li class="rv"><time>12:10</time><i class="d"></i><div><b>Deschiderea evenimentului</b><span>Câteva cuvinte din partea doamnei decan</span></div></li>
-  <li class="rv"><time>12:20</time><i class="d"></i><div><b>Colinde</b><span>Cântă studenții Facultății de Muzică</span></div></li>
-  <li class="rv"><time>12:35</time><i class="d"></i><div><b>Scenetă de Crăciun</b><span>Joacă elevii Liceului Ortodox</span></div></li>
-  <li class="rv"><time>12:50</time><i class="d"></i><div><b>Vine Moș Crăciun</b><span>Mulțumim elevilor, apoi îl cunoști pe Moș Crăciun și pe asistentul lui</span></div></li>
-  <li class="rv"><time>13:00</time><i class="d"></i><div><b>Pauză de Crăciun</b><span>Ciocolată caldă, ceai, poze la Photo Corner și povești cu colegii</span></div></li>
-  <li class="rv"><time>13:20</time><i class="d"></i><div><b>The Gift of Connection</b><span>Talk show cu lideri din mediul de afaceri, moderat pentru tine</span></div></li>
-  <li class="rv"><time>13:40</time><i class="d"></i><div><b>Extragerea Golden Tickets</b><span>Moș Crăciun și invitații extrag cei 10 studenți care vor sta de vorbă cu un lider</span></div></li>
-  <li class="rv"><time>13:50</time><i class="d"></i><div><b>Poză de grup</b><span>Ne cunoaștem echipa și voluntarii, mulțumim și facem o fotografie împreună</span></div></li>
+  <li class="rv"><time>12:00</time><i class="d"></i><div><b>Bun venit la Christmas FSE</b><span>Te întâmpinăm cu zâmbete și te invităm să intri în atmosfera sărbătorilor</span></div></li>
+  <li class="rv"><time>12:10</time><i class="d"></i><div><b>Deschiderea oficială</b><span>Mesaj de bun venit din partea conducerii facultății</span></div></li>
+  <li class="rv"><time>12:20</time><i class="d"></i><div><b>Colinde de Crăciun</b><span>Un moment muzical oferit de studenții Facultății de Muzică, secția Canto.<br>Coordonatori: conf. dr. Florina Mariș Hinsu și lector dr. Florin Mariș Hinsu</span></div></li>
+  <li class="rv"><time>12:35</time><i class="d"></i><div><b>Scenetă</b><span>Un moment artistic special, pregătit de elevii Liceului Ortodox „Episcop Roman Ciorogariu”.<br>Coordonatori: prof. Ana Cernea-Radu și prof. Maria Bronț</span></div></li>
+  <li class="rv"><time>12:50</time><i class="d"></i><div><b>Întâlnire cu Moș Crăciun</b><span>Bucuria sărbătorilor, zâmbete și momente de neuitat</span></div></li>
+  <li class="rv"><time>13:00</time><i class="d"></i><div><b>Christmas Social Time</b><span>Ciocolată caldă, ceai, fotografii și conversații cu prietenii și colegii</span></div></li>
+  <li class="rv"><time>13:20</time><i class="d"></i><div><b>The Gift of Connection</b><span>Un talk-show inspirațional cu lideri din mediul de afaceri, despre experiențe, alegeri și viitorul profesional</span></div></li>
+  <li class="rv"><time>13:40</time><i class="d"></i><div><b>Golden Tickets</b><span>Descoperim cei 10 studenți care vor câștiga câte o întâlnire-cadou cu un lider din mediul de afaceri</span></div></li>
+  <li class="rv"><time>13:50</time><i class="d"></i><div><b>Meet the Team</b><span>Îi cunoaștem pe cei care au făcut posibil acest eveniment și încheiem cu o fotografie de grup</span></div></li>
  </ol></div>
 
  <h2 class="rv">Pe tot parcursul evenimentului</h2>
  <p class="rv" style="font-size:14px;opacity:.7;margin:2px 0 0">12:00–14:00</p>
  <div class="all">
-  <div class="al rv"><b>Chocolate &amp; Tea Bar</b><span>Socializare într-o atmosferă festivă</span></div>
-  <div class="al rv" style="transition-delay:.08s"><b>Christmas Photo Corner</b><span>Fotografii cu Moș Crăciun și momentele de la eveniment</span></div>
-  <div class="al rv" style="transition-delay:.16s"><b>One Story, Two Smiles</b><span>Campanie interactivă de social media și vouchere 1+1, în limita disponibilității</span></div>
-  <div class="al rv" style="transition-delay:.24s"><b>Christmas Time Capsule</b><span>Mesaje, dorințe și aspirații ale studenților pentru viitor</span></div>
+  <div class="al rv"><svg class="ai" viewBox="0 0 32 32" fill="none" stroke="#a81f29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h17v8a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6z"/><path d="M22 13h2.5a3 3 0 0 1 0 6H22"/><path d="M10 5v3M15 5v3"/></svg><b>Chocolate &amp; Tea Bar</b><span>O ciocolată caldă, un ceai aromat și timp petrecut alături de colegi.</span></div>
+  <div class="al rv" style="transition-delay:.08s"><svg class="ai" viewBox="0 0 32 32" fill="none" stroke="#a81f29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="25" height="17" rx="4"/><path d="M11 9l1.6-3h6.8L21 9"/><circle cx="16" cy="17.5" r="4.6"/></svg><b>Christmas Photo Corner</b><span>Surprinde atmosfera Crăciunului în fotografii cu prietenii și Moș Crăciun.</span></div>
+  <div class="al rv" style="transition-delay:.16s"><svg class="ai" viewBox="0 0 32 32" fill="none" stroke="#a81f29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="13" width="23" height="14" rx="2"/><path d="M3.5 9h25v4h-25zM16 9v18"/><path d="M16 9c-1-4-6-5-6-2s4 2 6 2zM16 9c1-4 6-5 6-2s-4 2-6 2z"/></svg><b>One Story, Two Smiles</b><span>Distribuie un moment de la eveniment și descoperă cum poți primi un voucher 1+1, pe care să-l împarți cu cineva drag.</span><small class="an">În limita voucherelor disponibile.</small></div>
+  <div class="al rv" style="transition-delay:.24s"><svg class="ai" viewBox="0 0 32 32" fill="none" stroke="#a81f29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="25" height="18" rx="3.5"/><path d="M5 10l11 8 11-8"/></svg><b>Christmas Time Capsule</b><span>Lasă un mesaj pentru tine, cel de peste un an. Ce îți dorești? Unde visezi să ajungi?</span></div>
  </div>
 
- <h2 class="rv">Tombola</h2>
+ <h2 class="rv">Cadouri și oportunități</h2>
  <div class="gtk rv">
   <div class="big">10<small>Golden Tickets</small></div>
   <div>
    <h3>The Gift of Connection</h3>
    <div class="sbt">10 Leaders · 10 Conversations · 10 Opportunities</div>
-   <p>Zece studenți câștigă o întâlnire cu câte un lider din mediul de afaceri. Un premiu mai valoros decât unul material: acces la o experiență.</p>
+   <hr class="gh"><p class="gl">Unele dintre cele mai frumoase cadouri sunt oportunitățile.</p><p>Zece studenți vor câștiga câte o întâlnire-cadou cu un lider din mediul de afaceri. O oportunitate de a pune întrebări, de a descoperi experiențe profesionale autentice și de a primi inspirație pentru propria carieră.</p>
   </div>
  </div>
- <div class="ts rv" style="margin-top:12px"><b>Sacul lui Moș Crăciun</b><span>Tombola funcționează ca un sac cu surprize. Pe lângă cele 10 Golden Tickets: vouchere 1+1 și produse de la firmele noastre partenere.</span></div>
+ <div class="ts rv" style="margin-top:12px"><b>Sacul lui Moș Crăciun</b><span>Pe lângă cele 10 Golden Tickets, din sacul lui Moș Crăciun ies și surprize: produse de la firmele noastre partenere.</span></div>
 
  <h2 class="rv">Christmas Time Capsule</h2>
  <div class="cap rv">
@@ -337,21 +341,20 @@ input:focus,select:focus{outline:2px solid var(--red2);outline-offset:1px}
    <rect x="24" y="56" width="112" height="16" rx="4" fill="#8e1822"/><rect x="40" y="60" width="80" height="5" rx="2.5" fill="#4d0a11"/>
    <rect x="30" y="72" width="100" height="42" rx="4" fill="#a81f29"/><rect x="74" y="56" width="12" height="58" fill="#e2b030"/><rect x="70" y="84" width="20" height="16" rx="3" fill="#d6a736" stroke="#8a6a10"/><circle cx="80" cy="92" r="2.4" fill="#6b4a08"/>
   </svg>
-  <p><b>Mesaje, dorințe și aspirații pentru viitor.</b> Scrie-ți un bilet, îl punem în cutie și îl recitim împreună la ediția de anul viitor.</p>
+  <div class="ct"><p><b>O scrisoare către tine, cel de peste un an.</b></p><p>Ce vise ai? Ce îți dorești să realizezi? Ce promisiune vrei să îți faci?</p><p>Lasă-ne mesajul tău în capsula timpului și redescoperă-l la următoarea ediție Christmas FSE.</p></div>
  </div>
 
  <h2 class="rv">Unde</h2>
  <div class="where rv"><b>Corp F</b><span>parter</span><small>Str. Universității nr. 1, 410087 Oradea</small></div>
 
- <h2 id="rsvp" class="rv">Vii?</h2>
+ <h2 id="rsvp" class="rv">Ne vedem la Christmas FSE?</h2>
+ <p class="rv fsub">Participarea este gratuită. Confirmă prezența și hai să ne bucurăm împreună de atmosfera Crăciunului!</p>
  <div class="miniwrap"><svg class="dd" style="left:calc(50% + 58px);top:10px;width:26px" viewBox="0 0 30 28" fill="#c3303a"><path d="M15 26C4 17 1 11 3 7c2-5 9-4 12 1c3-5 10-6 12-1c2 4-1 10-12 19z"/></svg><svg class="dd" style="left:calc(50% - 82px);top:34px;width:22px" viewBox="0 0 40 40" fill="none" stroke="#d6a736" stroke-width="2.6" stroke-linejoin="round"><path d="M20 4l5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z"/></svg><div class="mini" id="mini"><svg viewBox="0 0 200 240"><use href="#tree"/></svg></div></div>
  <form id="form" novalidate>
-  <label class="f">Numele tău<input type="text" id="nm" autocomplete="name" placeholder="Prenume Nume"></label>
-  <label class="f">Anul / specializarea<input type="text" id="an" autocomplete="off" placeholder="ex. Marketing, anul II"></label>
-  <div><div class="f" style="font:700 13px 'DM Sans';letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Vii?</div>
-   <div class="opts"><label><input type="radio" name="v" value="da"><span>Da</span></label><label><input type="radio" name="v" value="poate"><span>Poate</span></label><label><input type="radio" name="v" value="nu"><span>Nu</span></label></div></div>
+  <label class="f">Prenume și nume<input type="text" id="nm" autocomplete="name" placeholder="Prenume Nume"></label>
+  <label class="f">Specializarea și anul de studiu<input type="text" id="an" autocomplete="off" placeholder="Ex.: Marketing, anul II"></label>
   <div class="err" id="err" role="alert"></div>
-  <button class="btn" type="submit" style="justify-content:center;margin-top:0">Trimite răspunsul</button>
+  <button class="btn" type="submit" style="justify-content:center;margin-top:0">Confirm participarea</button>
   <div class="stamp" id="stamp"><div>CONFIRMAT<small>Ne vedem pe 16 decembrie!</small></div></div>
  </form>
 
@@ -522,10 +525,9 @@ const VAL={da:'Da',poate:'Poate',nu:'Nu'};
 let busy=false;
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(busy)return;
- const nm=$('#nm').value.trim(),an=$('#an').value.trim(),v=form.querySelector('input[name=v]:checked');
+ const nm=$('#nm').value.trim(),an=$('#an').value.trim(),v={value:'da'};
  if(nm.length<3){err.textContent='Scrie-ți numele, ca să te găsim pe listă.';$('#nm').focus();return}
- if(an.length<2){err.textContent='Scrie anul și specializarea, de exemplu: Marketing, anul II.';$('#an').focus();return}
- if(!v){err.textContent='Alege Da, Poate sau Nu.';return}
+ if(an.length<2){err.textContent='Scrie specializarea și anul, de exemplu: Marketing, anul II.';$('#an').focus();return}
  err.textContent='';busy=true;
  const btn=form.querySelector('button[type=submit]'),lbl=btn.textContent;btn.textContent='Se trimite…';btn.disabled=true;
  const body=new URLSearchParams();
