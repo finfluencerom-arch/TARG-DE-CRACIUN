@@ -58,7 +58,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:#e4e
 @keyframes rip{from{transform:scale(.9);opacity:.9}to{transform:scale(1.9);opacity:0}}
 .crumb{position:absolute;z-index:9;border-radius:40% 60% 50% 50%;background:radial-gradient(circle at 30% 30%,#f6dd86,#b98424);pointer-events:none}
 .hint{z-index:8;left:50%;transform:translateX(-50%);font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(17px,4.6vw,22px);color:var(--ink);white-space:nowrap;text-align:center}
-.hint .ar{display:block;animation:bounce 1.4s ease-in-out infinite;font-size:26px;line-height:1}
+.hint .ar{display:block;height:26px;animation:bounce 1.4s ease-in-out infinite;font-size:26px;line-height:1}
 @keyframes bounce{50%{transform:translateY(6px)}}
 .hint small{display:block;font-family:'DM Sans';font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
 /* ---- card & sheet ---- */
@@ -112,7 +112,7 @@ h1 em{font-style:italic;color:var(--red);font-weight:700}
 .sub{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(14px,3.8vw,17px);line-height:1.45;max-width:34ch;margin-top:.8svh;opacity:.9;color:#2f4a38}
 .btn{display:inline-flex;align-items:center;gap:.5em;margin-top:1.8svh;background:var(--red);color:#fff7e3;font:700 16px 'DM Sans';padding:14px 26px;border-radius:99px;border:0;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px -6px rgba(120,15,25,.7);transition:transform .2s}
 .btn:active{transform:scale(.97)}
-.more{margin-top:1.2svh;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:17px;color:var(--ink);opacity:.7;text-decoration:none}
+.more{display:inline-flex;align-items:center;gap:.4em;margin-top:1.2svh;padding-bottom:6px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:17px;color:var(--ink);opacity:.7;text-decoration:none}
 .sheet{position:relative;padding:8px clamp(18px,6vw,48px) 40px;margin-left:calc(var(--ew)/-2);left:50%;
  box-shadow:-10px 0 16px -12px rgba(60,40,20,.45),10px 0 16px -12px rgba(60,40,20,.45)}
 .sheet>*{position:relative}
@@ -165,7 +165,7 @@ input:focus,select:focus{outline:2px solid var(--red2);outline-offset:1px}
 .sign p{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:21px}
 .sign img{width:150px;margin:6px auto 10px;display:block}
 .sign small{display:block;font-size:12px;opacity:.6;line-height:1.5}
-.pill{position:fixed;z-index:20;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,90px);opacity:0;transition:.35s;background:var(--red);color:#fff7e3;font:700 15px 'DM Sans';padding:13px 22px;border-radius:99px;text-decoration:none;box-shadow:0 10px 20px -8px rgba(80,10,20,.7)}
+.pill{display:inline-flex;align-items:center;gap:.45em;position:fixed;z-index:20;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,90px);opacity:0;transition:.35s;background:var(--red);color:#fff7e3;font:700 15px 'DM Sans';padding:13px 22px;border-radius:99px;text-decoration:none;box-shadow:0 10px 20px -8px rgba(80,10,20,.7)}
 .pill.on{transform:translate(-50%,0);opacity:1}
 .lt{opacity:var(--lo);transition:opacity .8s}
 .lit{--lo:1}
@@ -248,13 +248,13 @@ input:focus,select:focus{outline:2px solid var(--red2);outline-offset:1px}
 
 <section id="open" aria-label="Invitație">
  <div class="stage" id="stage">
-  <div class="hint" id="hint"><small>o scrisoare pentru tine</small>Atinge sigiliul sau derulează<span class="ar">↓</span></div>
+  <div class="hint" id="hint"><small>o scrisoare pentru tine</small>Atinge sigiliul sau derulează<span class="ar"><svg class="ai" viewBox="0 0 12 14" width="18" height="22" aria-hidden="true"><path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 
   <div class="env back paper" id="eback"></div>
 
   <div class="flap" id="flap"><div class="ffw"><i class="ff"></i></div><div class="fbw"><i class="fb"></i></div></div>
 
-  <article class="card" id="card">
+  <article class="card" id="card" style="display:none;visibility:hidden">
    <div class="eyebrow">Ești invitat/ă</div>
    <div class="oval">
     <svg viewBox="0 0 200 232" aria-hidden="true">
@@ -277,7 +277,7 @@ input:focus,select:focus{outline:2px solid var(--red2);outline-offset:1px}
    <div class="org">Un eveniment al Facultății de Științe Economice<br><small>organizat de echipa MarkeTeam</small></div>
    <p class="sub">Colinde, scenetă, Moș Crăciun și The Gift of Connection: 10 întâlniri cu lideri din mediul de afaceri. Spune-ne că vii, ca să-ți păstrăm un loc.</p>
    <a class="btn" href="#rsvp" id="cta">Vin la eveniment</a>
-   <a class="more" href="#detalii">Descoperă programul ↓</a>
+   <a class="more" href="#detalii">Descoperă programul <svg class="ai" viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </article>
 
   <div class="env pkw" id="pk"><div class="pk"><i class="l"></i><i class="r"></i><i class="b"></i></div>
@@ -365,7 +365,7 @@ input:focus,select:focus{outline:2px solid var(--red2);outline-offset:1px}
  </div>
 </main>
 
-<a class="pill" id="pill" href="#rsvp">Vin la eveniment ↓</a>
+<a class="pill" id="pill" href="#rsvp">Vin la eveniment <svg class="ai" viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <script>
 (function(){
@@ -441,8 +441,8 @@ function layout(){
  card.style.height=CHl+'px';
  const Pp=CHl/3;pns.forEach((n,i)=>{n.style.top=i*Pp+'px';n.style.height=Pp+'px';n.firstChild.firstChild.firstChild.style.top=-i*Pp+'px';n.firstChild.firstChild.firstChild.style.height=CHl+'px'});
  {const prevD=card.style.display;card.style.display='block';const pcs=[...card.querySelectorAll('.pc')];pcs.forEach(c=>[...c.children].forEach(k=>{k.style.zoom='1'}));
-  const need=Math.max(...pcs.map(c=>{let m=0;[...c.children].forEach(k=>{m=Math.max(m,k.offsetTop+k.offsetHeight)});return m}))+14;
-  const s=Math.min(1,CHl/need);pcs.forEach(c=>[...c.children].forEach(k=>{k.style.zoom=s<1?String(s):'1'}));card.style.display=prevD}
+  const need=Math.max(...pcs.map(c=>{let m=0;[...c.children].forEach(k=>{m=Math.max(m,k.offsetTop+k.offsetHeight)});return m}))+44;
+  const s=Math.min(1,CHl/need);pcs.forEach(c=>[...c.children].forEach(k=>{k.style.zoom=s<1?String(s):'1'}));card.style.display='none'}
  pns[0].style.transformOrigin='50% 100%';pns[2].style.transformOrigin='50% 0';
  const Ws=EW*.46;spr.style.width=Ws+'px';spr.style.height=Ws*110/170+'px';spr.style.left=(W/2-SD*.78-Ws*.882)+'px';spr.style.top=(envTop+EH*.58+SD*.42-Ws*110/170*.873)+'px';
  hint.style.top=(envTop+EH+26)+'px';
@@ -479,7 +479,7 @@ function render(){
  const a1=-180*(1-ease(cl((p-.46)/.14))),a3=180*(1-ease(cl((p-.56)/.16)));
  pns[0].style.transform='translateZ(1px) rotateX('+a1+'deg)';pns[2].style.transform='translateZ(2px) rotateX('+a3+'deg)';
  [[pns[0],a1],[pns[2],a3]].forEach(([n,a])=>n.querySelectorAll('.sh').forEach(e=>e.style.opacity=.38*Math.sin(Math.abs(a)*Math.PI/180)));
- card.style.display=p<.01?'none':'block';card.classList.toggle('done',p>=.985);
+ card.style.display=p<.01?'none':'block';card.style.visibility=p<.01?'hidden':'visible';card.classList.toggle('done',p>=.985);
  card.style.pointerEvents=p>.85?'auto':'none';
  const f=$('#rsvp').getBoundingClientRect();
  pill.classList.toggle('on',p>.9&&document.querySelector('#detalii').getBoundingClientRect().top<innerHeight*.8&&(f.top>innerHeight*.9||f.bottom<0)&&!sent);
